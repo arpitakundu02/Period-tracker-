@@ -1,0 +1,266 @@
+/* Light Theme (Default) */
+:root {
+  --bg-primary: #fdf8fa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f9f5f7;
+  --bg-gradient: linear-gradient(135deg, #fdf2f4 0%, #f5f0ff 50%, #f0fdf4 100%);
+  
+  --text-primary: #1f1f23;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --text-light: #a1a1aa;
+  
+  --primary: #c084a4;
+  --primary-hover: #a86583;
+  --primary-light: #fbe4e8;
+  --primary-glow: rgba(192, 132, 164, 0.2);
+  
+  --secondary: #a78bfa;
+  --secondary-hover: #8b5cf6;
+  --secondary-light: #f3e8ff;
+  
+  --period: #e8a4b8;
+  --period-bg: #fdf2f4;
+  --follicular: #86efac;
+  --follicular-bg: #f0fdf4;
+  --ovulation: #fcd34d;
+  --ovulation-bg: #fefce8;
+  --luteal: #fca5a5;
+  --luteal-bg: #fef2f2;
+  
+  --border-color: rgba(192, 132, 164, 0.15);
+  --border-light: rgba(0, 0, 0, 0.06);
+  
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+  --shadow-glow: 0 8px 30px rgba(192, 132, 164, 0.2);
+  
+  --card-bg: #ffffff;
+  --card-border: rgba(192, 132, 164, 0.1);
+  --input-bg: #ffffff;
+  --input-border: #e4e4e7;
+  
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+  
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --bg-primary: #0f0d10;
+  --bg-secondary: #1a1619;
+  --bg-tertiary: #242024;
+  --bg-gradient: linear-gradient(135deg, #1a1215 0%, #1a1525 50%, #121815 100%);
+  
+  --text-primary: #fafafa;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-light: #71717a;
+  
+  --primary: #d8a4c0;
+  --primary-hover: #e8b4d0;
+  --primary-light: rgba(216, 164, 192, 0.15);
+  --primary-glow: rgba(216, 164, 192, 0.3);
+  
+  --secondary: #b794f6;
+  --secondary-hover: #c4a4ff;
+  --secondary-light: rgba(167, 139, 250, 0.15);
+  
+  --period: #e8a4b8;
+  --period-bg: rgba(232, 164, 184, 0.15);
+  --follicular: #86efac;
+  --follicular-bg: rgba(134, 239, 172, 0.15);
+  --ovulation: #fcd34d;
+  --ovulation-bg: rgba(252, 211, 77, 0.15);
+  --luteal: #fca5a5;
+  --luteal-bg: rgba(252, 165, 165, 0.15);
+  
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-light: rgba(255, 255, 255, 0.05);
+  
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.5);
+  --shadow-glow: 0 8px 30px rgba(216, 164, 192, 0.25);
+  
+  --card-bg: #1a1619;
+  --card-border: rgba(255, 255, 255, 0.06);
+  --input-bg: #242024;
+  --input-border: #3f3a40;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: var(--transition);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 80%, var(--primary-glow) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, var(--secondary-light) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(134, 239, 172, 0.05) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+/* Selection */
+::selection {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+/* Links */
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Input Focus */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+}
+
+/* Toast Customization */
+.Toastify__toast-container {
+  font-family: 'DM Sans', sans-serif;
+}
+
+.Toastify__toast {
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+  color: var(--text-primary);
+}
+
+.Toastify__toast--success {
+  border-left: 4px solid var(--follicular);
+}
+
+.Toastify__toast--error {
+  border-left: 4px solid var(--luteal);
+}
+
+.Toastify__toast--info {
+  border-left: 4px solid var(--secondary);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease forwards;
+}
+
+/* Utility Classes */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-1 { gap: 4px; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.gap-4 { gap: 16px; }
+
+.mt-1 { margin-top: 4px; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.mt-4 { margin-top: 16px; }
+.mb-1 { margin-bottom: 4px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-3 { margin-bottom: 12px; }
+.mb-4 { margin-bottom: 16px; }
+
+.p-1 { padding: 4px; }
+.p-2 { padding: 8px; }
+.p-3 { padding: 12px; }
+.p-4 { padding: 16px; }
+
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+
+.rounded { border-radius: var(--radius-sm); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-full { border-radius: var(--radius-full); }
+
+.shadow { box-shadow: var(--shadow-sm); }
+.shadow-md { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+}
